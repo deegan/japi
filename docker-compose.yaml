@@ -1,0 +1,30 @@
+services:
+  japi:
+    build: .
+    container_name: japi
+    restart: unless-stopped
+    environment:
+      # Jellyfin connection
+      - JELLYFIN_URL=http://jellyfin:8096  # Change to your Jellyfin URL
+      - JELLYFIN_API_KEY=create-me-in-jellyfin
+    networks:
+      - default
+      - traefik
+    ports:
+      - 5000:5000 # If you don't use Traefik you have to expose the port.
+    labels:
+        # Uncomment all this if you do not use Traefik.
+        # traefik common
+        - traefik.enable=true
+        - traefik.docker.network=traefik
+        - traefik.http.routers.japi.rule=Host("japi.domain.tld")
+        - traefik.http.routers.japi.entryPoints=http,https
+        - traefik.http.routers.japi.tls=true
+        - traefik.http.services.japi.loadbalancer.server.port=5000
+        - traefik.http.routers.japi.service=japi
+
+networks:
+  default:
+  traefik:
+    external: true
+    name: traefik  # Or whatever your Traefik network is called

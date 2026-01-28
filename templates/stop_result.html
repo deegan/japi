@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Jellyfin Stop Playback - {{ username }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header">
+        <h1>Jellyfin Remote Stop</h1>
+        <h2 class="{% if stopped_count > 0 %}success{% else %}warning{% endif %}">
+            {{ message }}
+        </h2>
+    </div>
+    
+    <div style="padding: 30px;">
+        <div class="result-info">
+            <h3>► TARGET USER: {{ username|upper }}</h3>
+            <p>SESSIONS FOUND WITH ACTIVE PLAYBACK: {{ sessions_found }}</p>
+        </div>
+        
+        <div class="actions-performed">
+            <h3>► ACTIONS PERFORMED:</h3>
+            <ul class="command-list">
+                <li><span class="command">PAUSE</span> command transmitted to Jellyfin</li>
+                <li><span class="command">STOP</span> command transmitted to Jellyfin</li>
+                <li><span class="command">DELETE</span> session attempted</li>
+                <li><span class="command">MESSAGE</span> notification sent to client</li>
+            </ul>
+        </div>
+        
+        {% if stopped_count > 0 %}
+            <div class="system-warning">
+                <h3>⚠ SYSTEM NOTICE:</h3>
+                <p>Some Android clients may ignore remote stop commands. Server commands transmitted successfully, but application may continue playback from cache.</p>
+            </div>
+        {% endif %}
+        
+        <div class="navigation">
+            <a href="/" class="nav-link">« RETURN TO SESSION OVERVIEW</a>
+        </div>
+    </div>
+</div>
+
+<style>
+.success { 
+    color: var(--accent-green); 
+    text-shadow: 0 0 10px currentColor;
+}
+.warning { 
+    color: var(--warning); 
+    text-shadow: 0 0 10px currentColor;
+}
+
+.result-info {
+    background: var(--bg-primary);
+    border: 1px solid var(--accent-cyan);
+    padding: 20px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.result-info h3 {
+    margin: 0 0 10px 0;
+    color: var(--accent-green);
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.result-info p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.actions-performed {
+    background: var(--bg-primary);
+    border: 1px solid var(--accent-green);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.actions-performed h3 {
+    margin: 0 0 15px 0;
+    color: var(--accent-green);
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.command-list {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    margin: 0;
+    list-style: none;
+}
+
+.command-list li {
+    color: var(--text-primary);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.command-list li:last-child {
+    border-bottom: none;
+}
+
+.command {
+    color: var(--accent-cyan);
+    font-weight: 700;
+    background: var(--bg-primary);
+    padding: 2px 8px;
+    margin-right: 10px;
+    clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 100%, 5px 100%);
+}
+
+.system-warning {
+    background: var(--bg-primary);
+    border: 1px solid var(--warning);
+    border-left: 4px solid var(--warning);
+    padding: 20px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.system-warning h3 {
+    margin: 0 0 10px 0;
+    color: var(--warning);
+    font-size: 1em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.system-warning p {
+    margin: 0;
+    color: var(--text-primary);
+    font-weight: 600;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.navigation {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.nav-link {
+    display: inline-block;
+    color: var(--accent-green);
+    text-decoration: none;
+    padding: 12px 20px;
+    border: 2px solid var(--accent-green);
+    background: var(--bg-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.nav-link:hover {
+    background: var(--accent-green);
+    color: var(--bg-primary);
+    box-shadow: 0 0 20px var(--accent-green);
+    transform: translateY(-2px);
+}
+</style>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Jellyfin Active Sessions{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header">
+        <h1>🎬 Active Sessions</h1>
+        <p>Jellyfin Media Server - {{ sessions|length }} session(s) active</p>
+    </div>
+    
+    <div class="sessions-grid">
+        {% if not sessions %}
+            <div class="empty-state">
+                <h2>No Active Sessions</h2>
+                <p>No users are currently connected to the Jellyfin server.</p>
+            </div>
+        {% else %}
+            {% for session in sessions %}
+                {% set is_playing = session.playing is not none %}
+                {% set client_initial = session.client[0].upper() if session.client else '?' %}
+                {% set username = session.username or 'Guest' %}
+                
+                <div class="session-card {% if is_playing %}playing{% else %}idle{% endif %}">
+                    <div class="session-header">
+                        <div class="client-info">
+                            <div class="client-icon">{{ client_initial }}</div>
+                            <div class="client-details">
+                                <h3>{{ session.client or 'Unknown Client' }}</h3>
+                                <p>{{ session.device or 'Unknown Device' }}</p>
+                                <p class="user-info">👤 {{ username }}</p>
+                            </div>
+                        </div>
+                        <span class="status-badge {% if is_playing %}status-playing{% else %}status-idle{% endif %}">
+                            {% if is_playing %}🔴 Playing{% else %}⏸️ Idle{% endif %}
+                        </span>
+                    </div>
+                    
+                    {% if is_playing %}
+                        <div class="now-playing">
+                            <h4>🎵 Now Playing</h4>
+                            <p>{{ session.playing }}</p>
+                        </div>
+                        <div class="actions">
+                            <button onclick="stopNow('{{ username }}')" class="stop-btn">🛑 Stop Now</button>
+                            <select onchange="scheduleStop('{{ username }}', this.value)" class="timer-select">
+                                <option value="">⏰ Stop after...</option>
+                                <option value="1">1 minute</option>
+                                <option value="5">5 minutes</option>
+                                <option value="10">10 minutes</option>
+                                <option value="15">15 minutes</option>
+                                <option value="20">20 minutes</option>
+                                <option value="25">25 minutes</option>
+                                <option value="30">30 minutes</option>
+                                <option value="40">40 minutes</option>
+                                <option value="50">50 minutes</option>
+                                <option value="60">60 minutes</option>
+                            </select>
+                            <div id="timer-{{ username }}" class="timer-display" style="display:none;"></div>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+</div>
+
+<button class="refresh-btn" onclick="location.reload()" title="Refresh">
+    🔄
+</button>
+{% endblock %}
