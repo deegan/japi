@@ -5,6 +5,10 @@ set to automatically stop media playback after a certain amount of time has pass
 This feature does exist in Plex, but I don't always use Plex and whenver I use Jellyfin
 I miss this feature.
 
+## Why though?
+
+When I go to bed and turn on a movie to fall asleep too, I don't want the movie to run in it's entirety. So I put a sleep timer on for 30 min or so and then the movie will stop and the TV turns off because I have the same timer set on the TV.
+
 ## The solution?
 
 It started off as a simple Python script just to see if I could use the API of Jellyfin to stop
