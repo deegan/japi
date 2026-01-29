@@ -12,6 +12,16 @@ playback, which was a success. About two seconds after the inital tests I realiz
 to have to use a terminal on my phone to run a script just to set a sleep timer and then execute
 the script. So it developed into this little webgui that shows you the current active sessions and if there is any media playback going on. You can either stop the playback right away or set a timer for a number of predefined minutes.
 
+## Screenshots
+Sessions
+<img width="1248" height="413" alt="Screenshot 2026-01-29 at 07 28 01" src="https://github.com/user-attachments/assets/09dcde7f-b097-4269-afa0-dcee1dc4723d" />
+
+Someone playback going on
+<img width="1232" height="505" alt="Screenshot 2026-01-29 at 07 28 42" src="https://github.com/user-attachments/assets/268be3ad-662e-4c75-98b4-c8050c4c3633" />
+
+Timer set
+<img width="1233" height="559" alt="Screenshot 2026-01-29 at 07 29 06" src="https://github.com/user-attachments/assets/75ba396f-6a5e-49bc-af69-c0ac04092312" />
+
 ## How do I run it?
 There's two ways you can get this up and going.
 
